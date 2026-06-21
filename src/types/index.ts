@@ -70,3 +70,76 @@ export interface DashboardStats {
   recentOrders: Order[];
   topProducts: Product[];
 }
+
+export type ArchiveCategory = 'terrain' | 'event' | 'creature';
+export type RarityLevel = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+export type TerrainType = 'forest' | 'mountain' | 'ocean' | 'camp' | 'beach' | 'cave' | 'river' | 'plain';
+
+export interface ArchiveEntry {
+  id: string;
+  category: ArchiveCategory;
+  name: string;
+  icon: string;
+  description: string;
+  rarity: RarityLevel;
+  discovered: boolean;
+  discoveredAt?: string;
+  discoveryCount: number;
+  tags: string[];
+  metadata: Record<string, any>;
+}
+
+export interface TerrainArchive extends ArchiveEntry {
+  category: 'terrain';
+  terrainType: TerrainType;
+  resources: string[];
+  dangerLevel: number;
+  recommendedActions: string[];
+}
+
+export interface EventArchive extends ArchiveEntry {
+  category: 'event';
+  eventType: 'resource' | 'danger' | 'treasure' | 'encounter' | 'weather';
+  rewards: Record<string, number>;
+  risks: Record<string, number>;
+  probability: number;
+}
+
+export interface CreatureArchive extends ArchiveEntry {
+  category: 'creature';
+  creatureType: 'animal' | 'monster' | 'insect' | 'fish' | 'bird';
+  hostile: boolean;
+  drops: string[];
+  habitat: TerrainType[];
+}
+
+export interface TaskRecommendation {
+  id: string;
+  title: string;
+  description: string;
+  priority: 'high' | 'medium' | 'low';
+  reason: string;
+  requiredResources?: Record<string, number>;
+  expectedRewards?: Record<string, number>;
+  relatedArchiveIds: string[];
+}
+
+export interface MapHint {
+  cellIndex: number;
+  terrainType: TerrainType;
+  hints: string[];
+  dangerWarning?: string;
+  resourceTip?: string;
+  recommendedAction?: string;
+}
+
+export interface ActionSuggestion {
+  id: string;
+  action: string;
+  actionName: string;
+  urgency: 'immediate' | 'soon' | 'optional';
+  reason: string;
+  expectedBenefit: string;
+  riskLevel: 'safe' | 'low' | 'medium' | 'high';
+  relatedArchiveIds: string[];
+}
